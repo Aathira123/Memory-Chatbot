@@ -63,10 +63,7 @@ def render_token_budget(placeholder):
                     f"💡 Buffer mode would be at **{buffer_equivalent:,} tokens** right now — "
                     f"Summary mode is saving **{saved:,} tokens** ({int(saved / buffer_equivalent * 100)}% smaller)."
                 )
-        
-
-
-    
+         
 
 st.set_page_config(page_title="🧠 Memory Chatbot", page_icon="🧠")
 render_token_budget(token_placeholder)
@@ -78,7 +75,6 @@ options = ["Buffer (remembers everything)", "Summary (compresses history)"]
 
 if "current_mode" not in st.session_state:
     st.session_state.current_mode = "Buffer (remembers everything)"
-# --- Memory mode selector ---
 memory_mode = st.radio(
     "Choose memory type:",
     options,
@@ -87,7 +83,6 @@ memory_mode = st.radio(
 )
 
 if st.session_state.current_mode != memory_mode:
-    # Mode changed — clear history and rebuild the chain
     st.session_state.current_mode = memory_mode
     st.session_state.chain = None
     st.session_state.chat_history = []
@@ -101,23 +96,19 @@ if "chain" not in st.session_state or st.session_state.chain is None:
         st.session_state.chain = get_summary_chain()
 
 if "chat_history" not in st.session_state:
-    st.session_state.chat_history = []  # list of {"role": "user"/"assistant", "content": "..."}
+    st.session_state.chat_history = [] 
 
 # --- Display chat history ---
 for message in st.session_state.chat_history:
     with st.chat_message(message["role"]):
         st.write(message["content"])
-
-# --- Chat input at the bottom ---
 user_input = st.chat_input("Type a message...")
 
 if user_input:
-    # Show user message immediately
     st.session_state.chat_history.append({"role": "user", "content": user_input})
     with st.chat_message("user"):
         st.write(user_input)
 
-        # Get assistant response
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
             reply = chat(st.session_state.chain, user_input)
@@ -125,7 +116,6 @@ if user_input:
 
         st.write(reply)
 
-    # Save assistant reply to history BEFORE any potential rerun, or it's lost
     st.session_state.chat_history.append({"role": "assistant", "content": reply})
 
     if token_count/MAX_TOKENS>=AUTO_SWITCH_THRESHOLD and "Buffer" in st.session_state.current_mode:
@@ -133,12 +123,11 @@ if user_input:
         new_chain = summarize_into_new_chain(old_messages)
         st.session_state.chain = new_chain
         st.session_state.current_mode = "Summary (compresses history)"
-        st.session_state.show_auto_switch_warning = True  # display it after rerun
+        st.session_state.show_auto_switch_warning = True 
         st.rerun()
 
     render_token_budget(token_placeholder)
 
-# --- Show current memory contents in an expander ---
 with st.expander("🔍 View memory"):
     memory = st.session_state.chain.memory
     if isinstance(memory,ConversationSummaryMemory):
