@@ -111,4 +111,8 @@ app.py asks: how many tokens would the *next* call cost?
 
 ---
 
-## Demo
+## Screenshots
+
+<img width="1378" height="838" alt="Screenshot 2026-06-20 at 1 51 13 PM" src="https://github.com/user-attachments/assets/f0d5afa9-14d1-4907-85d8-5371b4e516c2" />
+<img width="1378" height="838" alt="Screenshot 2026-06-20 at 1 53 17 PM" src="https://github.com/user-attachments/assets/b1418513-1206-44cf-a6f8-eba8a75537cc" />
+<img width="404" height="566" alt="Screenshot 2026-06-20 at 1 53 30 PM" src="https://github.com/user-attachments/assets/1fa39ba1-5f00-4b7c-88cc-f9d3e89398a4" />
