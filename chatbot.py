@@ -1,16 +1,3 @@
-"""
-Chatbot with Memory — Core Logic
-----------------------------------
-Two types of memory in LangChain:
-
-1. Buffer Memory   → stores every message verbatim
-                    👍 Perfect recall  👎 Gets very long quickly
-
-2. Summary Memory  → summarises old messages to save space
-                    👍 Handles long conversations  👎 Might lose small details
-
-This file builds both chains and exposes a simple chat() function.
-"""
 
 from langchain_openai import ChatOpenAI
 from langchain_classic.chains import ConversationChain
